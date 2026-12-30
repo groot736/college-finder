@@ -194,3 +194,16 @@ html {
   background-size: 800px 104px;
   animation: shimmer 1.5s infinite linear;
 }
+
+
+.hero-grid{background:linear-gradient(115deg,#f9fbf7,#d7f2e5)}
+.hero-grid h1{font-size:clamp(3rem,6vw,6.8rem);letter-spacing:-.075em;line-height:1.03}
+.campus-preview{background:radial-gradient(circle at 85% 106%,#ffcc73 0 19%,transparent 19.2%),linear-gradient(154deg,#063f3d 72%,#0d6862 72%);color:#fff;padding:clamp(24px,4vw,48px);border-radius:24px}
+.campus-preview p{max-width:28em;color:#c8ebe3}
+.campus-preview p:first-child{letter-spacing:.17em;font:bold 12px monospace}
+.campus-preview h2{font-size:clamp(30px,3.3vw,48px);font-weight:650;letter-spacing:-.05em;line-height:1.07;margin:35px 0 12px}
+.campus-preview a{margin:36px 0 16px;background:#fff9e9;color:#02423a;font-weight:650;padding:14px 20px;border-radius:14px;display:inline-flex;align-items:center;gap:12px}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}

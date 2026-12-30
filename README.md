@@ -1,5 +1,9 @@
 # CollegeFinder
 
+**[Open the interactive demo ↗](https://groot736.github.io/groot736/colleges/)**
+
+Search sample colleges by city, type and fee limit. Your shortlist stays in this browser.
+
 Students can search for colleges by fees, location, course and institution type, explore a career questionnaire and track enquiries. Administrators manage the catalog and incoming requests.
 
 [Frontend preview](https://frontend-nine-phi-85.vercel.app/) · [Search API](backend/routes/colleges.js) · [Student dashboard](frontend/src/pages/Dashboard.jsx) · [Admin dashboard](frontend/src/pages/AdminDashboard.jsx)

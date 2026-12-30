@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CollegeFinder · Sample directory</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9L12 4L22 9L12 14Z M6 11V17Q12 22 18 17V11 M22 9V16"/></svg>CollegeFinder</div><span class="pill">Sample directory</span></header>
+<main>
+<div class="mast"><div class="over">Admissions / India</div><h1>Find your campus.</h1>
+<p>Explore fees and locations. Save your shortlist on this device.</p>
+<svg viewBox="0 0 360 180" aria-hidden="true"><circle cx="215" cy="82" r="75" fill="#ffd781"/><path fill="#6bc4a2" d="M0 180Q75 30 170 115T360 57V180"/><path fill="#24635a" d="M39 180L170 82 280 139 360 90V180"/><path fill="#fff7dc" d="M113 180V80H270V180"/><path fill="#1d4941" d="M95 84L191 30 289 84M191 48V6H194V48M194 6H226L219 13 226 20H194"/><path stroke="#186251" stroke-width="15" d="M134 100V176M172 100V176M210 100V176M248 100V176"/><path stroke="#0e3e35" stroke-width="12" d="M95 171H289"/></svg></div>
+<div class="card controls">
+<input type="search" id="q" aria-label="College or city" placeholder="Search by name, city or state">
+<select id="type" aria-label="Institution type"><option value="">All institutions</option><option value="government">Government</option><option value="private">Private</option></select>
+<select id="fees" aria-label="Budget"><option value="">Any budget</option><option value="100000">Up to ₹1 lakh</option><option value="200000">Up to ₹2 lakh</option><option value="300000">Up to ₹3 lakh</option></select>
+<button id="reset">Reset</button>
+</div><div class="row results"><h2 id="count" aria-live="polite"></h2><div class="controls"><select id="sort" aria-label="Sort"><option>Featured</option><option>Lowest fees</option><option>Name</option></select><button id="saved" aria-pressed="false"></button></div></div>
+<p>Illustrative fees from sample records. Check the institution’s website before applying.</p><div id="list"></div>
+</main>
+<footer><a href="https://github.com/groot736/college-finder">Source code ↗</a><a href="https://groot736.github.io/groot736/">All projects ↗</a></footer>
+<script type="module" src="./app.js"></script>
+</body></html>

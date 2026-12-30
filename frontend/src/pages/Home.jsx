@@ -1,4 +1,3 @@
-import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -7,7 +6,7 @@ import {
   FaCheckCircle,
   FaGraduationCap,
   FaSearch,
-  FaStar,
+
   FaUniversity,
   FaVial,
 } from 'react-icons/fa';
@@ -45,56 +44,7 @@ const featuredInstitutes = [
   { name: 'SRM Chennai', tag: 'Research' },
 ];
 
-const testimonials = [
-  {
-    quote: 'Shortlisting took me one evening instead of two months. Everything felt clear.',
-    name: 'Aarav Mehta',
-    college: 'NIT Trichy',
-  },
-  {
-    quote: 'The career test gave me direction when I was fully confused after class 12.',
-    name: 'Kashish Verma',
-    college: 'Delhi University',
-  },
-  {
-    quote: 'Loved the clean insights. I could pitch my final options to my parents in one screen.',
-    name: 'Riya Patel',
-    college: 'VIT Vellore',
-  },
-];
-
 export default function Home() {
-  const [counts, setCounts] = useState({ students: 0, colleges: 0, success: 0 });
-
-  const targetCounts = useMemo(
-    () => ({
-      students: 15000,
-      colleges: 750,
-      success: 97,
-    }),
-    []
-  );
-
-  useEffect(() => {
-    const duration = 1400;
-    const start = performance.now();
-
-    const tick = (time) => {
-      const progress = Math.min((time - start) / duration, 1);
-      setCounts({
-        students: Math.floor(targetCounts.students * progress),
-        colleges: Math.floor(targetCounts.colleges * progress),
-        success: Math.floor(targetCounts.success * progress),
-      });
-
-      if (progress < 1) {
-        requestAnimationFrame(tick);
-      }
-    };
-
-    requestAnimationFrame(tick);
-  }, [targetCounts]);
-
   return (
     <div className="overflow-hidden">
       <section className="relative pt-28 pb-20 hero-grid">
@@ -110,13 +60,12 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <span className="section-kicker">Trusted by ambitious students</span>
+              <span className="section-kicker">CollegeFinder / Explore India</span>
               <h1 className="mt-6 text-5xl font-extrabold leading-tight text-[#152238] md:text-6xl">
-                A college platform that looks premium and works like a mentor.
+                Find your campus.
               </h1>
               <p className="max-w-xl mt-5 text-lg text-[#355070]">
-                From first shortlist to final admission, every decision gets easier with clear data,
-                better visuals, and practical guidance.
+                Start with a city, a course or a budget. Compare your options and keep your favourite colleges together.
               </p>
 
               <div className="flex flex-col gap-4 mt-8 sm:flex-row">
@@ -152,39 +101,12 @@ export default function Home() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="p-6 hero-outline rounded-3xl"
             >
-              <div className="p-5 rounded-2xl bg-[#152238] text-[#fff8ef]">
-                <div className="flex items-center justify-between">
-                  <p className="text-sm font-semibold tracking-wide uppercase text-[#fff8ef]/80">Admission Pulse</p>
-                  <span className="px-3 py-1 text-xs font-bold rounded-full bg-[#0f766e]">Live</span>
-                </div>
-                <h3 className="mt-4 text-2xl font-bold">Your profile is matching with 23 high-fit colleges</h3>
-                <p className="mt-3 text-sm text-[#fff8ef]/75">
-                  Recommended by score, affordability, and placement consistency.
-                </p>
+              <div className="campus-preview">
+                <p>SHORTLIST WORKSPACE</p>
+                <h2>Which city feels like home?</h2>
+                <p>Explore sample fees and save colleges in your browser. No account needed.</p>
+                <a href="/studio/index.html">Build a shortlist <FaArrowRight /></a>
               </div>
-
-              <div className="grid grid-cols-3 gap-3 mt-4">
-                <div className="p-4 rounded-xl bg-white/80 border border-[#152238]/10 text-center">
-                  <p className="text-2xl font-extrabold text-[#152238]">{counts.students.toLocaleString()}+</p>
-                  <p className="text-xs font-semibold text-[#355070]">Students</p>
-                </div>
-                <div className="p-4 rounded-xl bg-white/80 border border-[#152238]/10 text-center">
-                  <p className="text-2xl font-extrabold text-[#152238]">{counts.colleges}+</p>
-                  <p className="text-xs font-semibold text-[#355070]">Colleges</p>
-                </div>
-                <div className="p-4 rounded-xl bg-white/80 border border-[#152238]/10 text-center">
-                  <p className="text-2xl font-extrabold text-[#152238]">{counts.success}%</p>
-                  <p className="text-xs font-semibold text-[#355070]">Success</p>
-                </div>
-              </div>
-
-              <Link
-                to="/register"
-                className="inline-flex items-center justify-center w-full gap-2 px-5 py-3 mt-4 font-bold text-white rounded-xl bg-[#f97316] hover:bg-[#ea580c] transition"
-              >
-                Build My Admission Plan
-                <FaArrowRight />
-              </Link>
             </motion.div>
           </div>
         </div>
@@ -193,7 +115,7 @@ export default function Home() {
       <section className="px-4 py-20 mx-auto max-w-7xl md:px-6">
         <div className="max-w-2xl">
           <span className="section-kicker">How it works</span>
-          <h2 className="mt-4 section-title">Simple flow, powerful outcomes</h2>
+          <h2 className="mt-4 section-title">From search to shortlist</h2>
         </div>
 
         <div className="grid gap-6 mt-10 md:grid-cols-3">
@@ -247,42 +169,10 @@ export default function Home() {
                 </div>
                 <h3 className="mt-4 text-2xl font-bold">{college.name}</h3>
                 <p className="mt-1 text-sm text-[#fff8ef]/70">{college.tag}</p>
-                <div className="flex items-center gap-1 mt-4 text-[#fbbf24]">
-                  <FaStar />
-                  <FaStar />
-                  <FaStar />
-                  <FaStar />
-                  <FaStar />
-                </div>
+
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="px-4 py-20 mx-auto max-w-7xl md:px-6">
-        <div className="max-w-2xl">
-          <span className="section-kicker">Student voices</span>
-          <h2 className="mt-4 section-title">Proof that experience matters</h2>
-        </div>
-
-        <div className="grid gap-5 mt-10 lg:grid-cols-3">
-          {testimonials.map((item, index) => (
-            <motion.article
-              key={item.name}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.4 }}
-              className="p-6 border rounded-2xl border-[#152238]/10 bg-white/75"
-            >
-              <p className="text-[#152238]">"{item.quote}"</p>
-              <div className="pt-4 mt-4 border-t border-[#152238]/10">
-                <p className="font-bold text-[#152238]">{item.name}</p>
-                <p className="text-sm text-[#355070]">{item.college}</p>
-              </div>
-            </motion.article>
-          ))}
         </div>
       </section>
 
